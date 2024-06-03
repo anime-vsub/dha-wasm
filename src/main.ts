@@ -16,7 +16,7 @@ export async function decryptM3u8(
   FLAG_2 = false, // line 600
   FLAG_3 = false, // line 600
   FLAG_4 = false, // line 601
-  key?: string,
+  key: string | null = null,
 ) {
   const instantiate = await instantiate$(
     await WebAssembly.compileStreaming(fetch(wasmUrl)),

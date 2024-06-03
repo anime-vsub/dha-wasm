@@ -8,7 +8,7 @@
     "asbuild": "npm run asbuild:debug && npm run asbuild:release",
     "test": "node tests",
     "dev": "vite",
-    "build": "vite build && bun asbuild:release && cp ./build/dha-release.* ./dist/ && bun run scripts/build.ts"
+    "build": "vite build && bun asbuild:release && cp ./build/dha-release.wasm ./dist/ && bun run scripts/build.ts"
   },
   "exports": {
     ".": {
