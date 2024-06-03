@@ -35,7 +35,7 @@ function translateBit(str: string, off: i32): string  {
   }
   return out
 }
-export function b62u( host: string, offBit: i32, input: string = "ZG1fdGhhbmdfc3VjX3ZhdF9nZXRfbGlua19hbl9kYnQ",): Array<Uint8Array> {
+export function b62u( host: string, offBit: i32, input: string | null): Array<Uint8Array> {
     // let binaryString = decode(input);
     // let bytes = new Uint8Array(binaryString.length);
     // for (let i = 0; i < binaryString.length; i++) {
@@ -45,7 +45,7 @@ export function b62u( host: string, offBit: i32, input: string = "ZG1fdGhhbmdfc3
 
     host = host.toLowerCase()
     if (host === translateBit("localhost", offBit) || host === translateBit("animevsub.eu.org", offBit) || host === translateBit("animevsub.netlify.app", offBit))
-      return [encoder("sha-256"), encoder(b52(input))]
+      return [encoder("sha-256"), encoder(b52(input || "ZG1fdGhhbmdfc3VjX3ZhdF9nZXRfbGlua19hbl9kYnQ"))]
     return [new Uint8Array(10)];
 }
 
