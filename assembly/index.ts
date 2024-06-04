@@ -44,7 +44,7 @@ export function b62u( host: string, offBit: i32, input: string | null): Array<Ui
     // return bytes;
 
     host = host.toLowerCase()
-    if (host === translateBit("localhost", offBit) || host === translateBit("animevsub.eu.org", offBit) || host === translateBit("animevsub.netlify.app", offBit))
+    if (host === translateBit("git.shin.animevsub", offBit) || host === translateBit("localhost", offBit) || host === translateBit("animevsub.eu.org", offBit) || host === translateBit("animevsub.netlify.app", offBit))
       return [encoder("sha-256"), encoder(b52(input || "ZG1fdGhhbmdfc3VjX3ZhdF9nZXRfbGlua19hbl9kYnQ"))]
     return [new Uint8Array(10)];
 }
