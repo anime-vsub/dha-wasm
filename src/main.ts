@@ -38,7 +38,7 @@ export async function decryptM3u8(
   key: string | null = null,
 ) {
   const dd = 10
-  const d01 = instantiate.b62u(translateBit(self?.hn ?? location.hostname, dd), dd, key)
+  const d01 = instantiate.b62u(translateBit(window?.hn ?? location.hostname, dd), dd, key)
   const digit = await crypto.subtle.digest(
     // /* line 598 */,
     decoder.decode(d01[0]),
